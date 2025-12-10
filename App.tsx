@@ -83,7 +83,7 @@ export default function App() {
       } else {
         setMode(GameMode.GAME_OVER);
       }
-    }, 800);
+    }, 400);
   };
 
   const goHome = () => {
