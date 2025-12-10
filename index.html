@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>拼音大冒險</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              'cute': ['"ZCOOL KuaiLe"', '"Fredoka"', 'cursive'],
+              'sans': ['"Fredoka"', 'sans-serif'],
+            },
+            colors: {
+              'candy-pink': '#FF9AA2',
+              'candy-orange': '#FFB7B2',
+              'candy-yellow': '#FFDAC1',
+              'candy-green': '#E2F0CB',
+              'candy-mint': '#B5EAD7',
+              'candy-purple': '#C7CEEA',
+              'pop-blue': '#4FACFE',
+              'pop-text': '#5B5B5B',
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'float-delayed': 'float 6s ease-in-out 3s infinite',
+              'pop-in': 'popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards',
+              'bounce-sm': 'bounceSmall 2s infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              popIn: {
+                '0%': { transform: 'scale(0.5)', opacity: '0' },
+                '100%': { transform: 'scale(1)', opacity: '1' },
+              },
+              bounceSmall: {
+                '0%, 100%': { transform: 'translateY(-5%)' },
+                '50%': { transform: 'translateY(0)' },
+              }
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      body {
+        background-color: #FFF9F0;
+        background-image: radial-gradient(#FFDAC1 20%, transparent 20%), radial-gradient(#B5EAD7 20%, transparent 20%);
+        background-position: 0 0, 50px 50px;
+        background-size: 100px 100px;
+        font-family: 'Fredoka', sans-serif;
+        overflow-x: hidden;
+      }
+      .font-zcool {
+        font-family: 'ZCOOL KuaiLe', cursive;
+      }
+      /* Fun scrollbar */
+      ::-webkit-scrollbar { width: 12px; }
+      ::-webkit-scrollbar-track { background: #FFF; }
+      ::-webkit-scrollbar-thumb { background: #FF9AA2; border-radius: 10px; border: 3px solid #FFF; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.1",
+    "react/": "https://esm.sh/react@^19.2.1/",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
+    "@google/genai": "https://esm.sh/@google/genai@^1.32.0"
+  }
+}
+</script>
+</head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
