@@ -11,7 +11,8 @@ export enum DifficultyGroup {
   GKH = 'g k h',
   NL_CHALLENGE = 'n l',
   HF_CHALLENGE = 'h f',
-  HK_CHALLENGE = 'h k'
+  HK_CHALLENGE = 'h k',
+  RANDOM = 'random'
 }
 
 export interface QuizQuestion {

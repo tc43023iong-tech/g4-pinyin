@@ -150,7 +150,7 @@ export default function App() {
         {/* Bonus Level Card */}
         <div className="bg-candy-yellow/50 p-4 rounded-[1.5rem] border-4 border-candy-yellow border-dashed text-center">
            <h3 className="text-lg font-zcool text-orange-400 mb-2">休息一下</h3>
-           <Button size="sm" fullWidth variant="primary" onClick={() => startGame(DifficultyGroup.NL_CHALLENGE, true)}>
+           <Button size="sm" fullWidth variant="primary" onClick={() => startGame(DifficultyGroup.RANDOM, true)}>
              🎤 繞口令挑戰
            </Button>
         </div>

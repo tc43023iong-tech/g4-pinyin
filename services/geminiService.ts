@@ -143,30 +143,52 @@ const QUESTION_BANK: Record<string, QuizQuestion[]> = {
   ]
 };
 
-const TONGUE_TWISTERS: Record<string, TongueTwister> = {
-  [DifficultyGroup.NL_CHALLENGE]: {
-    title: "牛和柳",
-    content: "牛郎戀劉娘，劉娘念牛郎，牛郎牛年戀劉娘，劉娘年年念牛郎。",
-    pinyin: "niú láng liàn liú niáng, liú niáng niàn niú láng...",
-    focus: "n vs l"
-  },
-  [DifficultyGroup.HF_CHALLENGE]: {
-    title: "鳳凰與黃鳳",
-    content: "粉紅牆上畫鳳凰，鳳凰畫在粉紅牆。紅鳳凰、粉鳳凰，紅粉鳳凰、花鳳凰。",
-    pinyin: "fěn hóng qiáng shàng huà fèng huáng...",
-    focus: "h vs f"
-  },
-  [DifficultyGroup.BPMF]: {
+// 5 Specific Tongue Twisters covering:
+// 1. b p m f
+// 2. d t n l
+// 3. g k h
+// 4. n l
+// 5. h f
+
+const TONGUE_TWISTER_POOL: TongueTwister[] = [
+  // 1. b p m f
+  {
     title: "八百標兵",
-    content: "八百標兵奔北坡，砲兵並排北邊跑。砲兵怕把標兵碰，標兵怕碰砲兵砲。",
-    pinyin: "bā bǎi biāo bīng bēn běi pō...",
-    focus: "b p"
+    content: "八百標兵奔北坡，砲兵並排北邊跑。",
+    pinyin: "bā bǎi biāo bīng bēn běi pō, pào bīng bìng pái běi biān pǎo.",
+    focus: "b p m f"
+  },
+  // 2. d t n l
+  {
+    title: "弟弟提燈籠",
+    content: "弟弟提燈籠，燈籠亮通通。弟弟不小心，燈籠碰了頭。",
+    pinyin: "dì di tí dēng long, dēng long liàng tōng tōng. dì di bù xiǎo xīn, dēng long pèng le tóu.",
+    focus: "d t n l"
+  },
+  // 3. g k h
+  {
+    title: "哥哥捉鴿子",
+    content: "哥哥捉鴿子，鴿子飛過河。哥哥跑過河，鴿子飛上坡。",
+    pinyin: "gē ge zhuō gē zi, gē zi fēi guò hé. gē ge pǎo guò hé, gē zi fēi shàng pō.",
+    focus: "g k h"
+  },
+  // 4. n l
+  {
+    title: "劉奶奶買牛奶",
+    content: "劉奶奶找牛奶奶買牛奶，牛奶奶給劉奶奶拿牛奶。",
+    pinyin: "liú nǎi nai zhǎo niú nǎi nai mǎi niú nǎi, niú nǎi nai gěi liú nǎi nai ná niú nǎi.",
+    focus: "n l"
+  },
+  // 5. h f
+  {
+    title: "畫鳳凰",
+    content: "粉紅牆上畫鳳凰，鳳凰畫在粉紅牆。紅鳳凰、粉鳳凰，紅粉鳳凰、花鳳凰。",
+    pinyin: "fěn hóng qiáng shàng huà fèng huáng, fèng huáng huà zài fěn hóng qiáng...",
+    focus: "h f"
   }
-  // Fallback for others
-};
+];
 
 export const generateQuizQuestions = async (group: string): Promise<QuizQuestion[]> => {
-  // Return immediately, no artificial delay
   const questions = QUESTION_BANK[group];
   if (!questions) {
     return shuffle(QUESTION_BANK[DifficultyGroup.BPMF]).slice(0, 5);
@@ -175,12 +197,8 @@ export const generateQuizQuestions = async (group: string): Promise<QuizQuestion
 };
 
 export const generateTongueTwister = async (group: string): Promise<TongueTwister> => {
-  // Return immediately, no artificial delay
-  const twister = TONGUE_TWISTERS[group] || {
-    title: "練習時間",
-    content: "媽媽騎馬，馬慢媽媽罵馬。",
-    pinyin: "mā ma qí mǎ, mǎ màn mā ma mà mǎ.",
-    focus: "m"
-  };
-  return twister;
+  // If we want a specific one, we could filter, but for the "Challenge" button we use random.
+  // We'll pick a random one from the pool of 5.
+  const randomIndex = Math.floor(Math.random() * TONGUE_TWISTER_POOL.length);
+  return TONGUE_TWISTER_POOL[randomIndex];
 };
